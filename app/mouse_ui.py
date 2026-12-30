@@ -37,11 +37,11 @@ class MouseDesenho(QWidget):
 
     def paintEvent(self, _):
         d = QPainter(self); d.setRenderHint(QPainter.Antialiasing)
-        d.setPen(QPen(QColor("#4a4034"), 2)); d.setBrush(QColor("#241f1a")); d.drawPath(self.corpo)
+        d.setPen(QPen(QColor("#4a3731"), 2)); d.setBrush(QColor("#1a1412")); d.drawPath(self.corpo)
         for nome, p in self.partes.items():
-            cor = "#d8a45f" if nome == self.atual else ("#5a4630" if nome == self.sobre else "#352d25")
-            d.setBrush(QColor(cor)); d.setPen(QPen(QColor("#6b5a44"), 1)); d.drawPath(p)
-        d.setPen(QColor("#e4dccd")); d.setFont(QFont("Segoe UI", 9))
+            cor = "#e8923a" if nome == self.atual else ("#7a3a1c" if nome == self.sobre else "#2a211e")
+            d.setBrush(QColor(cor)); d.setPen(QPen(QColor("#7a5640"), 1)); d.drawPath(p)
+        d.setPen(QColor("#e8ddd4")); d.setFont(QFont("Segoe UI", 9))
         d.drawText(QRectF(0, 378, 300, 20), Qt.AlignCenter, NOMES[self.atual])
 
 class AbaMouse(QWidget):

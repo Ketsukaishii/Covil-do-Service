@@ -70,7 +70,7 @@ class Altar(QWidget):
 
     def paintEvent(self, _):
         d = QPainter(self); s = self.aba.setup()
-        d.fillRect(self.rect(), QColor("#1e1a16"))
+        d.fillRect(self.rect(), QColor("#151211"))
         for l in range(4):
             for c in range(5):
                 r = QRect(10 + c * T, 10 + l * T, T, T)
@@ -256,7 +256,7 @@ class AbaRelics(QWidget):
 
         pagina = QWidget(); duas = QHBoxLayout(pagina); duas.setSpacing(16); sub.addTab(pagina, "Boons e Afflictions")
         self.areas = {}
-        for chave, t, cor in [("boons", "Priorizar", "#8fc98a"), ("afflictions", "Nunca pegar", "#e88a7a")]:
+        for chave, t, cor in [("boons", "Priorizar", "#8fc98a"), ("afflictions", "Nunca pegar", "#ef6a5a")]:
             caixa, c = cartao(); duas.addWidget(caixa)
             linha = QHBoxLayout(); c.addLayout(linha)
             r = QLabel(t); r.setStyleSheet(f"color:{cor};font:bold 18px Georgia")

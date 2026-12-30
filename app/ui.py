@@ -1,6 +1,8 @@
 import ctypes, json, sys, threading
 from pathlib import Path
+from pathlib import Path
 from PySide6.QtCore import Qt, QTimer, Signal
+from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import *
 from . import atalhos, core, salvamento
 from .executor import Executor
@@ -11,36 +13,46 @@ from . import atualizador
 from .versao import VERSAO
 from .mouse_ui import AbaMouse
 
+RAIZ = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
 ESCURO = """
-QWidget{background:#171411;color:#e4dccd;font-family:'Segoe UI';font-size:13px}
+QWidget{background:#0e0c0b;color:#e8ddd4;font-family:'Segoe UI';font-size:13px}
 QLabel,QCheckBox{background:transparent}
-QFrame#cartao{background:#1e1a16;border:1px solid #332c24;border-radius:10px}
-QFrame#cartao QWidget{background-color:#1e1a16}
-QLabel#marca{font:bold 19px Georgia;color:#f0e6d2;padding:0 26px 0 14px}
-QLabel#titulo{font:bold 17px Georgia;color:#f0e6d2}
-QLabel#secao{color:#d8a45f;font:bold 12px Georgia;padding-top:14px}
-QLabel#altar{color:#d8a45f;font:bold 20px Georgia}
-QLineEdit,QPlainTextEdit,QSpinBox,QDoubleSpinBox,QComboBox{background:#14110e;border:1px solid #3a3228;border-radius:8px;padding:7px}
-QLineEdit:focus,QPlainTextEdit:focus,QComboBox:focus{border-color:#d8a45f}
+QFrame#cartao{background:#151211;border:1px solid #2a2321;border-radius:10px}
+QFrame#cartao QWidget{background-color:#151211}
+QWidget#lateral{background:#0a0807;border-right:1px solid #2a2321}
+QWidget#lateral QLabel{background:transparent}
+QLabel#marca{font:bold 16px Georgia;color:#f4e9e1;padding:6px 0 10px}
+QLabel#versao{color:#6f625a;font-size:11px}
+QListWidget#menu{background:transparent;border:0;padding:4px 0}
+QListWidget#menu::item{padding:13px 20px;margin:2px 10px;border-radius:8px;color:#b5a99d;font-size:14px}
+QListWidget#menu::item:hover{background:#17110f;color:#f4e9e1}
+QListWidget#menu::item:selected{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #5c2417,stop:1 #1a1311);color:#ffd2a1;border-left:3px solid #e8923a}
+QLabel#titulo{font:bold 17px Georgia;color:#f4e9e1}
+QLabel#secao{color:#e8923a;font:bold 12px Georgia;padding-top:14px}
+QLabel#altar{color:#e8923a;font:bold 20px Georgia}
+QLineEdit,QPlainTextEdit,QSpinBox,QDoubleSpinBox,QComboBox{background:#0b0908;border:1px solid #2f2724;border-radius:8px;padding:7px}
+QLineEdit:focus,QPlainTextEdit:focus,QComboBox:focus{border-color:#e8923a}
 QListWidget{background:transparent;border:0;outline:0}
 QListWidget::item{padding:9px 8px;border-radius:6px}
-QListWidget::item:hover{background:#28221b}
-QListWidget::item:selected{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #53391f,stop:1 #241d16);color:#fbe3b8}
-QPushButton{background:#1f1b17;border:1px solid #40372c;border-radius:8px;padding:8px 15px}
-QPushButton:hover{border-color:#d8a45f;color:#fbe3b8}
-QPushButton#primario,QPushButton#mais{background:#3a2616;border:1px solid #c98a4a;color:#fbe3b8;font-weight:bold}
+QListWidget::item:hover{background:#201917}
+QListWidget::item:selected{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #5c2417,stop:1 #1a1311);color:#ffd2a1}
+QPushButton{background:#171311;border:1px solid #352b27;border-radius:8px;padding:8px 15px}
+QPushButton:hover{border-color:#e8923a;color:#ffd2a1}
+QPushButton#primario,QPushButton#mais{background:#3a1a10;border:1px solid #e8923a;color:#ffd2a1;font-weight:bold}
 QPushButton#mais{padding:0;font-size:18px}
-QPushButton#perigo{color:#e88a7a;border-color:#5c302a}
-QTabWidget::pane{border:0;border-top:1px solid #332c24}
-QTabBar::tab{background:transparent;padding:15px 16px;color:#a89d8a;font-family:Georgia;border-bottom:2px solid transparent}
-QTabBar::tab:hover{color:#f0e6d2}
-QTabBar::tab:selected{color:#f6dcae;border-bottom:2px solid #d8a45f}
+QPushButton#perigo{color:#ef6a5a;border-color:#5c302a}
+QTabWidget::pane{border:0;border-top:1px solid #2a2321}
+QTabBar::tab{background:transparent;padding:15px 16px;color:#a89a90;font-family:Georgia;border-bottom:2px solid transparent}
+QTabBar::tab:hover{color:#f4e9e1}
+QTabBar::tab:selected{color:#ffd2a1;border-bottom:2px solid #e8923a}
+QCheckBox::indicator{width:16px;height:16px;border:1px solid #4a3731;border-radius:4px;background:#0b0908}
+QCheckBox::indicator:checked{background:#e8923a;border-color:#e8923a}
 QScrollArea{border:0}
 QScrollBar:vertical{background:transparent;width:8px}
-QScrollBar::handle:vertical{background:#4a4034;border-radius:4px;min-height:30px}
+QScrollBar::handle:vertical{background:#4a3731;border-radius:4px;min-height:30px}
 QScrollBar::add-line,QScrollBar::sub-line{height:0}
-QStatusBar{color:#a89d8a;border-top:1px solid #332c24}
-QToolTip{background:#14110e;color:#eee4d2;border:1px solid #d8a45f;padding:7px}
+QStatusBar{color:#a89a90;border-top:1px solid #2a2321}
+QToolTip{background:#0b0908;color:#eee4d2;border:1px solid #e8923a;padding:7px}
 """
 
 CAMPOS = [  # chave, rótulo, só para trade
@@ -66,11 +78,20 @@ class Janela(QMainWindow):
         self.dados, aviso = salvamento.carregar()
         self.exe, self.carregando, self.widgets = Executor(), False, {}
         self.setWindowTitle("Covil do Service")
+        self.setWindowIcon(QIcon(str(RAIZ / "assets" / "icone.png")))
         self.resize(1280, 820)
         abas = QTabWidget()
-        self.setCentralWidget(abas)
-        marca = QLabel("\u2756 Covil do Service"); marca.setObjectName("marca")
-        abas.setCornerWidget(marca, Qt.TopLeftCorner)
+        raiz = QWidget(); self.setCentralWidget(raiz)
+        corpo = QHBoxLayout(raiz); corpo.setContentsMargins(0, 0, 0, 0); corpo.setSpacing(0)
+        lateral = QWidget(); lateral.setObjectName("lateral"); lateral.setFixedWidth(210)
+        lat = QVBoxLayout(lateral); lat.setContentsMargins(0, 18, 0, 12)
+        logo = QLabel(); logo.setPixmap(QPixmap(str(RAIZ / "assets" / "icone.png")).scaled(84, 84, Qt.KeepAspectRatio, Qt.SmoothTransformation))
+        logo.setAlignment(Qt.AlignCenter); lat.addWidget(logo)
+        nome = QLabel("Covil do Service"); nome.setObjectName("marca"); nome.setAlignment(Qt.AlignCenter); lat.addWidget(nome)
+        self.menu = QListWidget(); self.menu.setObjectName("menu"); lat.addWidget(self.menu, 1)
+        ver = QLabel(f"v{VERSAO}"); ver.setObjectName("versao"); ver.setAlignment(Qt.AlignCenter); lat.addWidget(ver)
+        corpo.addWidget(lateral); corpo.addWidget(abas, 1)
+        abas.tabBar().hide()
 
         pagina = QWidget(); h = QHBoxLayout(pagina)
         esq, dire = QVBoxLayout(), QVBoxLayout()
@@ -147,6 +168,9 @@ class Janela(QMainWindow):
         abas.addTab(conf, "CONFIGURAÇÕES")
 
         self.atraso_salvar.timeout.connect(self.aplicar)
+        for i in range(abas.count()):
+            self.menu.addItem(abas.tabText(i).capitalize())
+        self.menu.currentRowChanged.connect(abas.setCurrentIndex); self.menu.setCurrentRow(0)
         self.atalho.connect(self.por_hotkey)
         self.atualizacao.connect(self.oferecer_atualizacao)
         QTimer.singleShot(4000, lambda: self.buscar_atualizacao(True))

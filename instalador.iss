@@ -16,6 +16,8 @@ OutputBaseFilename=CovilDoService-Setup
 Compression=lzma2
 SolidCompression=yes
 UninstallDisplayName=Covil do Service
+SetupIconFile=assets\icone.ico
+UninstallDisplayIcon={app}\Covil do Service.exe
 [Files]
 Source: "dist\Covil do Service.exe"; DestDir: "{app}"; Flags: ignoreversion
 [Icons]
