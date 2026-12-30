@@ -1,0 +1,28 @@
+name: Publicar versão
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Definir versão pela tag
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart("v")
+          (Get-Content app/versao.py) -replace '^VERSAO = .*', "VERSAO = `"$v`"" | Set-Content app/versao.py
+      - run: pip install -r requirements.txt pyinstaller
+      - run: pyinstaller --noconfirm --noconsole --onefile --uac-admin --add-data "icones;icones" --name "Covil do Service" main.py
+      - run: choco install innosetup -y
+      - name: Criar instalador
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart("v")
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DVersao=$v" instalador.iss
+      - uses: softprops/action-gh-release@v2
+        with: { files: saida/CovilDoService-Setup.exe }

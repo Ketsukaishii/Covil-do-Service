@@ -1,0 +1,7 @@
+.venv/
+build/
+dist/
+saida/
+*.spec
+__pycache__/
+.pytest_cache/
