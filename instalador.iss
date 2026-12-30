@@ -22,5 +22,5 @@ Source: "dist\Covil do Service.exe"; DestDir: "{app}"; Flags: ignoreversion
 Name: "{group}\Covil do Service"; Filename: "{app}\Covil do Service.exe"
 Name: "{autodesktop}\Covil do Service"; Filename: "{app}\Covil do Service.exe"
 [Run]
-Filename: "{app}\Covil do Service.exe"; Description: "Abrir o Covil do Service"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Covil do Service.exe"; Description: "Abrir o Covil do Service"; Flags: nowait postinstall skipifsilent shellexec
 Filename: "{app}\Covil do Service.exe"; Flags: nowait; Check: WizardSilent
